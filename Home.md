@@ -1,0 +1,1 @@
+Welcome to the python_app_initialisation_dockerization wiki!
