@@ -1,7 +1,6 @@
-Welcome to the python_app_initialisation_dockerization wiki! This is a detailed guide to initialize a python application project (including a PostgreSQL database) along with its dockerization process, _FOR DUMMIES_:
+Welcome to the python_app_initialisation_dockerization wiki! This is a detailed guide to initialize a python application project (including a PostgreSQL database) along with its dockerization process, _FOR DUMMIES_. Let's start!
 
-# INITIALIZATION OF THE PROJECT
-	
+
 1. Create a new or clone an existing project in the directory of your preference (this will be your home directory). Let's suppose the project requires a POSTGRESQL database to work as expected and you have the schema ready in your home directory inside a folder called "postgres_schema", in SQL format.
 ***
 
