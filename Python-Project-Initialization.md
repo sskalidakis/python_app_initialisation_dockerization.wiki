@@ -60,8 +60,12 @@ POSTGRES_DB = os.environ.get("POSTGRES_DB", "postgrs_name")
 
 7. It is also recommended to create a CHANGELOG.md file to document changes in the code by date. (not necessary)
 
+***
+
 8. Initialize Github repository.
 _**IMPORTANT TIP**: Avoid choosing License and ReadMe file creation at the moment to avoid errors when pushing your project to the remote repo. You can do this later._
+
+***
 
 9. Once you commit all the changes above, push the first version of the application to the created repository using the following steps.
 * Copy repository's URL
@@ -73,6 +77,8 @@ _**IMPORTANT TIP**: Avoid choosing License and ReadMe file creation at the momen
 		
 `git push origin master`
 
+***
+
 10. On Github create new file, called LICENSE (choose one of the available templates eg. MIT) and create README.md . Pull the changes to your local branch by executing the commands:
 
 `git branch --set-upstream-to=origin/master master`
@@ -80,6 +86,8 @@ _**IMPORTANT TIP**: Avoid choosing License and ReadMe file creation at the momen
 `git pull`
 
 _**TIP**: The first command sets the connection between your local and remote repository._
+
+***
 
 11. Create a git ignore file called .gitignore. Copy and paste in it the content of this file:
 [.gitignore content](https://github.com/sskalidakis/python_app_initialisation_dockerization/blob/master/.gitignore)
