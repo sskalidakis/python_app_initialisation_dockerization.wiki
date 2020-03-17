@@ -114,6 +114,8 @@ services:
     networks:
       - test_module
 ```
+
+6. Commit all changes and push them to the remote directory.
 		
-6. In the config file run: 
+7. In the config file run the following command to build the images and create every container: 
 `docker-compose up -d --build`
