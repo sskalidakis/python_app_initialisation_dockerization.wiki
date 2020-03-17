@@ -116,6 +116,8 @@ services:
 ```
 
 6. Commit all changes and push them to the remote directory.
-		
+	
+***
+	
 7. In the config file run the following command to build the images and create every container: 
 `docker-compose up -d --build`
