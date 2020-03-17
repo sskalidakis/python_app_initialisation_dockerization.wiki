@@ -45,15 +45,16 @@ Welcome to the python_app_initialisation_dockerization wiki! This is a detailed 
 
 6. Create a settings.py file to your home directory to define the **environment variables of your project**. Include code like:
 
-  `import os`
+```
+import os
 
-  `POSTGRES_HOST = os.environ.get('POSTGRES_HOST', 'localhost')`
+APPLICATION_PARAMETER = os.environ.get('APPLICATION_PARAMETER', 'my_parameter')
 
-  `POSTGRES_USER = os.environ.get("POSTGRES_USER", "postgres")`
-
-  `POSTGRES_PASSWORD = os.environ.get("POSTGRES_PASSWORD", "admin")`
-
-  `POSTGRES_DB = os.environ.get("POSTGRES_DB", "postgrs_name")`
+POSTGRES_HOST = os.environ.get('POSTGRES_HOST', 'localhost')
+POSTGRES_USER = os.environ.get("POSTGRES_USER", "postgres")
+POSTGRES_PASSWORD = os.environ.get("POSTGRES_PASSWORD", "admin")
+POSTGRES_DB = os.environ.get("POSTGRES_DB", "postgrs_name")
+```
 
 ***
 
