@@ -80,7 +80,8 @@ _**IMPORTANT TIP**: Avoid choosing License and ReadMe file creation at the momen
 
 _**TIP**: The first command sets the connection between your local and remote repository._
 
-11. Create a git ignore file called .gitignore. Copy and paste the following content in the file:
+11. Create a git ignore file called .gitignore. Copy and paste in it the content of this file:
+[.gitignore content](https://github.com/sskalidakis/python_app_initialisation_dockerization/blob/master/.gitignore)
 
 
 
