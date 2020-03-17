@@ -92,5 +92,9 @@ _**TIP**: The first command sets the connection between your local and remote re
 11. Create a git ignore file called .gitignore. Copy and paste in it the content of this file:
 [.gitignore content](https://github.com/sskalidakis/python_app_initialisation_dockerization/blob/master/.gitignore)
 
+***
+
+12. Commit and push all the changes and the project is set up. You can continue to the [Python Project Dockerization](https://github.com/sskalidakis/python_app_initialisation_dockerization/wiki/Python-Project-Dockerization)
+
 
 
