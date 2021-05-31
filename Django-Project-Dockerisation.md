@@ -73,7 +73,9 @@ Runs the given bash script. _This is usually the final command in a Dockerfile._
 ***
 
 5. In the **production settings** file add whitenoise in the MIDDLEWARE as displayed below. (you can also see [http://whitenoise.evans.io/en/stable/django.html](http://whitenoise.evans.io/en/stable/django.html) )
-``` MIDDLEWARE = [
+
+``` 
+MIDDLEWARE = [
   'django.middleware.security.SecurityMiddleware',
   'whitenoise.middleware.WhiteNoiseMiddleware',
   # ...
@@ -130,7 +132,7 @@ gunicorn --workers=4 -b 0.0.0.0:${PORT} i2amparis.wsgi:application
 	
 _**Explanation:** the command nc -z checks the port and returns whether it is active or not. This is necessary for guaranteeing Postgres is up and running  before the rest of the code is executed._
 
-_**IMPORTANT TIP:** If on windows, there is problem with the EOL characters. Once you have completed the script DO NOT FORGET to open the run.sh file using Notepad++ and replace all \r\n with \n. Then save the file. **DO NOT COPY AND PASTE THE CONTENT AFTER YOU HAVE FIXED IT. IT WILL NOT WORK.**_
+_**IMPORTANT TIP:** If on windows, there is a problem with the EOL characters. Once you have completed the script DO NOT FORGET to open the run.sh file using Notepad++ and replace all \r\n with \n. Then save the file. **DO NOT COPY AND PASTE THE CONTENT AFTER YOU HAVE FIXED IT. IT WILL NOT WORK.**_
 
 _**Update:** This problem on windows is now handled using the commands "apt-get install dos2unix" and "RUN dos2unix config/run.sh"._
 	
