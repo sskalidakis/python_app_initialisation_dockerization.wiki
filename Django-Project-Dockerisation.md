@@ -91,24 +91,44 @@ environ.Env.read_env()
 
 ***
 
-7. In the 
-	
-6. Create the run.sh file inside the config directory and include the following bash commands:
-		
-``` #!/usr/bin/env bash
+7. In the project main folder look for the wsgi.py file and set up the settings as shown below (different case for each environment):
+```
+import os, sys
+import environ
 
+env = environ.Env()
+if "SETTINGS" not in env:
+    settings_file = "i2amparis.settings.development"
+else:
+    environ.Env.read_env()
+    settings_file = env("SETTINGS")
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', settings_file)
+sys.path.append('/opt/visualisation_engine')
+
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'i2amparis.settings')
+
+application = get_wsgi_application()
+```
+	
+8. Create the run.sh file inside the config directory and include the following bash commands:
+		
+``` 
+#!/usr/bin/env bash
+
+python manage.py collectstatic --noinput --settings=${SETTINGS}
 echo 'Waiting for Postgres...'
 while ! nc -z ${POSTGRES_HOST} 5432; do
     sleep 0.1
 done
-echo 'Postgres Initialization completed'
-python test_function.py
-while true; do
-    sleep 0.1
-done
+echo "Run Gunicorn"
+gunicorn --workers=4 -b 0.0.0.0:${PORT} i2amparis.wsgi:application
+
   ```
 	
-_**Explanation:** the command nc -z checks the port and returns whether it is active or not. This is necessary for guaranteeing  Postgres is up and running  before the rest of the code is executed._
+_**Explanation:** the command nc -z checks the port and returns whether it is active or not. This is necessary for guaranteeing Postgres is up and running  before the rest of the code is executed._
 
 _**IMPORTANT TIP:** If on windows, there is problem with the EOL characters. Once you have completed the script DO NOT FORGET to open the run.sh file using Notepad++ and replace all \r\n with \n. Then save the file. **DO NOT COPY AND PASTE THE CONTENT AFTER YOU HAVE FIXED IT. IT WILL NOT WORK.**_
 
