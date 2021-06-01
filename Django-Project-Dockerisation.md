@@ -194,7 +194,7 @@ services:
 
 ```
 
-_Notes: _
+_Notes:_
 _* The "external: true" option allows the network to be used by other projects (containers created in other repositories) in order to belong to the same network and communicate. When this is true no new networks are created , the existing "shared" one is used._
 
 _* The volumes create a connection between the outside directory and inside directory of the container. When changes occur to one they are applied to the other as well._
