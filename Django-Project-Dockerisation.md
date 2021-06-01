@@ -195,11 +195,12 @@ services:
 ```
 
 _Notes:_
-_* The "external: true" option allows the network to be used by other projects (containers created in other repositories) in order to belong to the same network and communicate. When this is true no new networks are created , the existing "shared" one is used._
 
-_* The volumes create a connection between the outside directory and inside directory of the container. When changes occur to one they are applied to the other as well._
+* The "external: true" option allows the network to be used by other projects (containers created in other repositories) in order to belong to the same network and communicate. When this is true no new networks are created , the existing "shared" one is used.
 
-_*  Docker-compose has "args" and "environment". The args are used by the Dockerfile. The environment variables are valid and used once the container is created._
+* The volumes create a connection between the outside directory and inside directory of the container. When changes occur to one they are applied to the other as well.
+
+*  Docker-compose has "args" and "environment". The args are used by the Dockerfile. The environment variables are valid and used once the container is created.
 
 ***
 
