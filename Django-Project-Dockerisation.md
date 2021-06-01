@@ -106,7 +106,7 @@ else:
     settings_file = env("SETTINGS")
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', settings_file)
-sys.path.append('/opt/visualisation_engine')
+sys.path.append('/opt/i2amparis')
 
 from django.core.wsgi import get_wsgi_application
 
@@ -121,10 +121,7 @@ application = get_wsgi_application()
 #!/usr/bin/env bash
 
 python manage.py collectstatic --noinput --settings=${SETTINGS}
-echo 'Waiting for Postgres...'
-while ! nc -z ${POSTGRES_HOST} 5432; do
-    sleep 0.1
-done
+
 echo "Run Gunicorn"
 gunicorn --workers=4 -b 0.0.0.0:${PORT} i2amparis.wsgi:application
 
@@ -138,57 +135,82 @@ _**Update:** This problem on windows is now handled using the commands "apt-get 
 	
 ***
 
-5. Next we need to create a docker-compose file in the config directory called docker-compose.yml. This should contain the following:
+9. Next we need to create a docker-compose file in the config directory called docker-compose.yml. This should contain the following:
 
-```version: '3.7'
+
+```
+version: '3'
 
 networks:
-  test_module:
-    driver: bridge
-
-volumes:
-  postgres_db:
+  config_i2amparis:
+    external: true
 
 services:
-  postgres_db:
-    image: postgres:11
-    hostname: ${POSTGRES_HOST}
-    container_name: postgres_db
+   i2amparis_db:
+    build: .
+    hostname: ${POSTGRESS_HOST}
+    container_name: ${POSTGRESS_HOST}
     restart: always
+    command: ["-c", "shared_buffers=3GB", "-c", "max_connections=1000", "-c", "idle_in_transaction_session_timeout=1min"]
     ports:
-      - 5432:5432
+      - 5435:5432
     volumes:
-      - postgres_db:/var/lib/postgresql/data
-      - ../postgres_schema/my_schema.sql:/docker-entrypoint-initdb.d/my_schema.sql
+      - i2amparis_db_volume:/var/lib/postgresql/data
+      - ../db_new.sqlite3:/var/lib/sqlite3/db_new.sqlite3
+      - ./migration_from_sqlite3_to_postgres_command:/migration_from_sqlite3_to_postgres_command
     environment:
-      - POSTGRES_USER=${POSTGRES_USER}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - POSTGRES_DB=${POSTGRES_DB}
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: admin
     networks:
-      - test_module
+      - config_i2amparis
 
-  test_function:
-    hostname: test_function
-    container_name: test_function
+
+  i2amparis:
+    container_name: ${PARIS_HOSTNAME}
+    hostname: ${PARIS_HOSTNAME}
     restart: always
+    networks:
+      - config_i2amparis
     build:
       context: ".."
       dockerfile: config/Dockerfile
+      args:
+        SETTINGS: ${SETTINGS}
+        PORT: ${PORT}
+    ports:
+      - ${PORT}:${PORT}
     environment:
-      POSTGRES_HOST: ${POSTGRES_HOST}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
-
+      SETTINGS: ${SETTINGS}
+      PORT: ${PORT}
+      POSTGRESS_USER: ${POSTGRESS_USER}
+      POSTGRESS_PASSWORD: ${POSTGRESS_PASSWORD}
+      POSTGRESS_HOST: ${POSTGRESS_HOST}
+      POSTGRESS_PORT: ${POSTGRESS_PORT}
+      POSTGRESS_DB: ${POSTGRESS_DB}
     depends_on:
-      - postgres_db
-    networks:
-      - test_module
+      - qualichain_db
+
+
 ```
 
-6. Commit all changes and push them to the remote directory.
+_Notes: _
+_* The "external: true" option allows the network to be used by other projects (containers created in other repositories) in order to belong to the same network and communicate. When this is true no new networks are created , the existing "shared" one is used._
+
+_* The volumes create a connection between the outside directory and inside directory of the container. When changes occur to one they are applied to the other as well._
+
+_*  Docker-compose has "args" and "environment". The args are used by the Dockerfile. The environment variables are valid and used once the container is created._
+
+***
+
+10. Commit all changes and push them to the remote directory.
 	
 ***
 	
-7. In the config file run the following command to build the images and create every container: 
+11. In the config file run the following command to build the images and create every container: 
 `docker-compose up -d --build`
+
+### **IMPORTANT!!!**
+* Gunicorn has its own user (not the root user) so in the settings file the 'environ' software to load the environment variables.
+
+* In some cases, the production server in linux retrieves the static files from ../static so you may need to change that in the settings file if collectstatic does not work. 
